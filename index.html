@@ -17,7 +17,8 @@ main{max-width:920px;margin:0 auto;padding:20px 16px 40px}
 h1{font-size:clamp(24px,4vw,34px);font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
 .sub{margin:0 0 16px;color:var(--mut)}
 .stage{background:var(--card);border:2px solid var(--ink);border-radius:6px;overflow:hidden}
-svg{display:block;width:100%;height:auto;max-width:100%}
+.stage svg{display:block;width:100%;height:auto;max-width:100%}
+svg{direction:ltr}
 .l{stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
 .k{stroke-width:6}
 .th{stroke:var(--red);stroke-width:2.5}
@@ -48,34 +49,38 @@ label{margin-inline-start:auto;display:flex;gap:8px;align-items:center;cursor:po
 .chips button{padding:8px 0}
 .chips button[aria-current="true"]{background:var(--ink);color:var(--card)}
 .note{color:var(--mut);font-size:14px;margin-top:14px}
-@media (max-width:520px){.num{width:48px;height:48px;font-size:22px}label{margin-left:0}}
+@media (max-width:520px){.num{width:48px;height:48px;font-size:22px}label{margin-inline-start:0}.chips{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:640px){.fm div{grid-template-columns:minmax(0,1fr);gap:8px}.fm code.mt{max-width:100%;overflow-x:auto;justify-self:start;font-size:18px}}
 
 [hidden]{display:none!important}
 html[lang=ar]{--f:"Cairo","Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
-svg{direction:ltr}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--card)}
 h2{font-size:20px;margin:26px 0 8px}
 .fm div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:8px 0;border-bottom:1px solid var(--mut)}
 .fm code{direction:ltr;unicode-bidi:isolate;font:600 17px var(--f);background:var(--card);border:1px solid var(--ink);border-radius:6px;padding:4px 10px}
-.sc{overflow-x:auto;margin:10px 0}
+.sc{overflow-x:auto;max-width:100%;margin:10px 0}
 table{border-collapse:collapse;min-width:780px;direction:ltr;background:var(--card)}
 th,td{border:1px solid var(--ink);padding:4px 6px;text-align:center;font-size:14px}
 th{text-align:left;white-space:nowrap}
 input.n{width:62px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--mut);border-radius:4px;padding:3px}
-.res p{display:flex;gap:6px 14px;flex-wrap:wrap;margin:6px 0}.res span{min-width:11em;color:var(--mut)}.res b{font-size:18px;direction:ltr;unicode-bidi:isolate}
+.res p{display:flex;gap:6px 14px;flex-wrap:wrap;margin:6px 0}.res span{min-width:11em;color:var(--mut)}.res b{font-size:18px;direction:ltr;unicode-bidi:isolate;white-space:normal;max-width:100%}
 #p2 p{max-width:68ch}
 
-.mt{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;font-size:1.2em;font-weight:400;color:var(--ink)}
+.mt{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;font-size:1.2em;font-weight:400;color:var(--ink);direction:ltr;unicode-bidi:isolate;display:inline;white-space:nowrap}
+.res b.mt{white-space:normal}
 .mt i{font-style:italic}
-.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 5px;text-align:center}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 5px;text-align:center;direction:ltr;unicode-bidi:isolate}
 .fr>span:first-child{padding:0 5px 2px;border-bottom:1.6px solid currentColor}
 .fr>span:last-child{padding:3px 5px 0}
-.sq{display:inline-flex;align-items:stretch;vertical-align:middle}.sq .rd0{font-size:1.6em;line-height:1;align-self:center;margin-right:-2px}.sq .ov{border-top:1.6px solid currentColor;padding:3px 4px 0}
-.ss{display:inline-flex;flex-direction:column;font-size:.62em;line-height:1.05;vertical-align:middle;margin-left:1px}
+.sq{display:inline-flex;flex-direction:row;align-items:stretch;vertical-align:middle;direction:ltr;unicode-bidi:isolate}
+.sq .sq-wrap{position:relative;flex:0 0 .65em;width:.65em;align-self:stretch}
+.sq .sq-rad{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.sq .ov{border-top:1.7px solid currentColor;padding:3px 5px 0 3px;display:inline-flex;align-items:center}
+.ss{display:inline-flex;flex-direction:column;font-size:.62em;line-height:1.05;vertical-align:middle;margin-left:1px;direction:ltr}
 sup,sub{font-size:.65em;line-height:0}
-.fm code.mt{font-size:22px;font-weight:400;padding:6px 14px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif}
+.fm code.mt{display:inline-block;font-size:22px;font-weight:400;padding:6px 14px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif}
 #lt td{height:50px;min-width:66px}#lt th{width:96px;white-space:normal}
 </style>
 </head>
@@ -102,13 +107,14 @@ sup,sub{font-size:.65em;line-height:0}
 </section>
 </main>
 <script>
-const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`,sq=x=>`<span class="sq"><span class="rd0">√</span><span class="ov">${x}</span></span>`,
-v=x=>`<i>${x}</i>`,sb=(x,y)=>`<i>${x}</i><sub>${y}</sub>`,sp=x=>`<sup>${x}</sup>`,ss=(a,b)=>`<span class="ss"><span>${a}</span><span>${b}</span></span>`,
-M={T:`<span class="mt">${v('T')} = 2π ${sq(fr(v('L'),v('g')))}</span>`,T2:`<span class="mt">${v('T')}${sp(2)} = 4π${sp(2)} ${fr(v('L'),v('g'))}</span>`};
-const fo=(x,cy,h,j='flex-start',w=560)=>`<foreignObject x="${x}" y="${cy-40}" width="${w}" height="80"><div class="mt" style="display:flex;align-items:center;justify-content:${j};height:80px;gap:6px;white-space:nowrap;font-size:22px">${h}</div></foreignObject>`;
+const fr=(n,d)=>`<span class="fr" dir="ltr"><span>${n}</span><span>${d}</span></span>`,
+sq=x=>`<span class="sq" dir="ltr"><span class="sq-wrap" aria-hidden="true"><svg class="sq-rad" viewBox="0 0 18 100" preserveAspectRatio="none"><path d="M 1 58 L 5.2 52 L 10.2 95 L 17.2 1.8 L 19.2 1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span><span class="ov">${x}</span></span>`,
+v=x=>`<i>${x}</i>`,sb=(x,y)=>`<i>${x}</i><sub>${y}</sub>`,sp=x=>`<sup>${x}</sup>`,ss=(a,b)=>`<span class="ss" dir="ltr"><span>${a}</span><span>${b}</span></span>`,
+M={T:`<span class="mt" dir="ltr">${v('T')} = 2π ${sq(fr(v('L'),v('g')))}</span>`,T2:`<span class="mt" dir="ltr">${v('T')}${sp(2)} = 4π${sp(2)} ${fr(v('L'),v('g'))}</span>`};
+const fo=(x,cy,h,j='flex-start',w=560)=>`<foreignObject x="${x}" y="${cy-40}" width="${w}" height="80"><div class="mt" dir="ltr" style="display:flex;align-items:center;justify-content:${j};height:80px;gap:6px;white-space:nowrap;font-size:22px">${h}</div></foreignObject>`;
 const I={en:{
 h1:'Simple pendulum: the 10 steps',sub:'Watch each step play, then tick “Hide text” and try to recall it.',
-tab1:'Procedure',tab2:'Theory, formulas & live example',back:'Back',next:'Next',pause:'Pause',play:'Play',hide:'Hide text',spd:'Speed',snd1:'Sound: on',snd0:'Sound: off',
+tab1:'Procedure',tab2:'Theory, formulas & live example',back:'Back',next:'Next',pause:'Pause',play:'Play',hide:'Hide text',spd:'Speed',snd1:'Sound: on',snd0:'Sound: off',sndLocked:'Enable sound',
 note:'Numbers in steps 7 to 10 are example data made up for the animation. Your own measurements will differ.',
 hE:'The idea in simple words',
 pE1:'A pendulum swings back and forth at a steady rhythm. The time of one full swing, the period T, does not depend on the mass of the ball. It depends only on the length L and on gravity g, as long as the angle stays small (that is why we pull it away only about 5°). A longer pendulum swings more slowly.',
@@ -122,7 +128,7 @@ cy:n=>`cycle ${n} / 10`,cy10:'10 cycles = t₁₀',run:'stopwatch running',stop:
 P:["Measure the radius of the metal ball (r).","Measure the length of the thread (l).","Pull the pendulum away with a small angle, say θ = 5°.","Measure the time required for making 10 cycles (t₁₀).","Change the length of the thread and repeat the second, third, fourth…","…processes for 10 times.","Make a table for your measurements. Calculate the total length L (L = l + r) and the period T for one cycle (T = t₁₀ / 10).","Plot the square of the period (T²) versus the length (L).","Determine the slope to calculate the acceleration.","Calculate the percentage error for the calculated value of gravity."]},
 ar:{
 h1:'البندول البسيط: الخطوات العشر',sub:'شاهد كل خطوة، ثم فعّل «إخفاء النص» وحاول تذكّرها.',
-tab1:'خطوات العمل',tab2:'النظرية والقوانين ومثال حي',back:'السابق',next:'التالي',pause:'إيقاف مؤقت',play:'تشغيل',hide:'إخفاء النص',spd:'السرعة',snd1:'الصوت: يعمل',snd0:'الصوت: متوقف',
+tab1:'خطوات العمل',tab2:'النظرية والقوانين ومثال حي',back:'السابق',next:'التالي',pause:'إيقاف مؤقت',play:'تشغيل',hide:'إخفاء النص',spd:'السرعة',snd1:'الصوت: يعمل',snd0:'الصوت: متوقف',sndLocked:'تفعيل الصوت',
 note:'الأرقام في الخطوات 7 إلى 10 بيانات مثال للتوضيح فقط، وستختلف قياساتك أنت.',
 hE:'الفكرة ببساطة',
 pE1:'يتحرك البندول البسيط ذهابًا وإيابًا بإيقاع منتظم. والزمن الدوري T، وهو زمن ذبذبة كاملة، لا يعتمد على كتلة الكرة، وإنما على طول البندول L وعجلة الجاذبية g فقط، بشرط أن تظل زاوية الإزاحة صغيرة (ولهذا نسحب البندول بزاوية 5° تقريبًا فقط). وكلما زاد الطول زاد الزمن الدوري، أي صارت الحركة أبطأ.',
@@ -135,7 +141,7 @@ a1:'تُضبط القدمة ذات الورنية على الكرة',a1b:'r = ½
 cy:n=>`الذبذبة ${n} / 10`,cy10:'10 ذبذبات = t₁₀',run:'ساعة الإيقاف تعمل',stop:'أوقف الساعة',nl:'طول جديد',a5:'غيّر طول الخيط ثم أعد القياس',meas:k=>`القياس ${k} من 10`,a6:'طول جديد ← زمن 10 ذبذبات ← كرّر',
 P:["قِس نصف قطر الكرة المعدنية (r).","قِس طول الخيط (l).","اسحب البندول بعيدًا عن وضع الاتزان بزاوية صغيرة، مثلًا θ = 5°.","قِس الزمن اللازم لإتمام 10 ذبذبات كاملة (t₁₀).","غيّر طول الخيط وكرّر الخطوات الثانية والثالثة والرابعة…","…وذلك 10 مرات، بطول مختلف للخيط في كل مرة.","اعمل جدولًا لقياساتك، ثم احسب الطول الكلي L (L = l + r) والزمن الدوري T لذبذبة واحدة (T = t₁₀ / 10).","ارسم العلاقة البيانية بين مربع الزمن الدوري (T²) على المحور الرأسي والطول (L) على المحور الأفقي.","أوجد ميل الخط المستقيم ثم احسب منه عجلة الجاذبية الأرضية (g).","احسب النسبة المئوية للخطأ في القيمة المحسوبة لعجلة الجاذبية."]}};
 const $=i=>document.getElementById(i),E=x=>x<0?0:x>1?1:x,ease=x=>{x=E(x);return x*x*(3-2*x)},f=(n,d=2)=>n.toFixed(d),D7=7,PI=Math.PI;
-let lang='en',step=0,T=0,spd=1,tab=0,snd=true,evPrev=0,ac,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=performance.now();
+let lang='en',step=0,T=0,spd=1,tab=0,snd=true,evPrev=0,ac=null,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=performance.now();
 const tr=k=>I[lang][k];
 const tx=(x,y,s,c='t',a='middle')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
 const stand=(x,y)=>`<path class="l k" d="M${x-70} ${y-8}H${x+70}"/>`;
@@ -186,7 +192,12 @@ if(p>.7)s+=tx(400,285,`${f(ERR*ease((p-.7)*3),2)} %`,'t big','start');return s}]
 
 // ---- sound (all synthesized in the browser) ----
 const AC=window.AudioContext||window.webkitAudioContext,SC=[262,294,330,392,440,523,587,659,784,880];
-function tone(fr,d=.15,ty='sine',v=.15,at=0,f2){if(!ac||!snd)return;const t0=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(fr,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+d)}
+const isAudioRunning=()=>!!ac&&ac.state==='running';
+const updSnd=()=>{const el=$('snd');if(el)el.textContent=!snd?tr('snd0'):isAudioRunning()?tr('snd1'):tr('sndLocked')};
+function initAudio(){if(!ac&&AC){try{ac=new AC();if(ac.addEventListener)ac.addEventListener('statechange',updSnd)}catch{ac=null}}updSnd()}
+function unlockAudio(){initAudio();if(!ac)return Promise.resolve(false);if(ac.state==='running'){updSnd();return Promise.resolve(true)}if(ac.state==='suspended'){return ac.resume().then(()=>{updSnd();return ac&&ac.state==='running'}).catch(()=>false)}return Promise.resolve(false)}
+function schedTone(fr,d=.15,ty='sine',v=.15,at=0,f2){if(!ac||!snd||ac.state!=='running')return;const t0=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(fr,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+d)}
+function tone(fr,d=.15,ty='sine',v=.15,at=0,f2){if(!snd)return;if(!ac)initAudio();if(!ac)return;if(ac.state==='running'){schedTone(fr,d,ty,v,at,f2)}else if(ac.state==='suspended'){unlockAudio().then(ok=>{if(ok)schedTone(fr,d,ty,v,at,f2)})}}
 function jingle(s){tone(SC[s],.4,'sine',.18);tone(SC[s]*2,.3,'sine',.06,.05)}
 function cue(s,c){switch(s){
 case 0:tone(1200,.05,'square',.07);break;
@@ -200,7 +211,7 @@ case 7:c>10?tone(400,.5,'sine',.15,0,1300):tone(500+c*60,.1,'sine',.15);break;
 case 8:tone(400+c*120,.2,'triangle',.16);break;
 case 9:c>3?[523,659,784].forEach(x=>tone(x,.9,'sine',.1)):tone(450+c*90,.12,'triangle',.16)}}
 const EV=[(t,p)=>+(ease(p*1.6)>.95),(t,p)=>+(ease(p*1.5)>.95),(t,p)=>+(ease(p*1.4)>.95),t=>Math.min(10,Math.floor(t/.6))+(t>=6.15),(t,p)=>Math.min(2,Math.floor(p*3)),(t,p)=>Math.min(10,Math.floor(p*10)+1),(t,p)=>Math.min(10,Math.floor(p*14)),(t,p)=>Math.min(10,Math.floor(p*14))+(ease((p-.72)*4)>.99),(t,p)=>+(ease(p*3)>.9)+(ease(p*3-1)>.9)+(p>.65)+(p>.8),(t,p)=>(p>.35)+(p>.55)+(p>.7)+(p>.95)];
-['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>{if(!ac&&AC)ac=new AC();if(ac&&ac.state=='suspended')ac.resume()},{passive:true}));
+['click','pointerdown','pointerup','touchend','keydown'].forEach(e=>addEventListener(e,ev=>{if(ev.target&&ev.target.closest&&ev.target.closest('#snd'))return;if(!isAudioRunning())unlockAudio()},{capture:true,passive:true}));
 // ---- UI ----
 const sc=$('sc'),pr=$('pr'),txt=$('txt'),chips=$('chips'),pp=$('pp');
 for(let i=0;i<10;i++){const c=document.createElement('button');c.textContent=i+1;c.setAttribute('aria-label','Step '+(i+1));c.onclick=()=>go(i);chips.appendChild(c)}
@@ -209,12 +220,11 @@ function setPlay(v){playing=v;pp.textContent=tr(v?'pause':'play')}
 function showTab(i){tab=i;$('p1').hidden=i!=0;$('p2').hidden=i!=1;[0,1].forEach(j=>$('tb'+j).setAttribute('aria-selected',j==i))}
 $('tb0').onclick=()=>showTab(0);$('tb1').onclick=()=>showTab(1);
 $('prev').onclick=()=>go(step-1);$('next').onclick=()=>go(step+1);pp.onclick=()=>setPlay(!playing);
-$('snd').onclick=()=>{snd=!snd;$('snd').textContent=tr(snd?'snd1':'snd0');if(snd)jingle(step)};
+$('snd').onclick=()=>{if(!snd||!isAudioRunning()){snd=true;unlockAudio().then(ok=>{updSnd();if(ok)jingle(step)})}else{snd=false;updSnd()}};
 $('hide').onchange=e=>txt.classList.toggle('hid',e.target.checked);
 $('spd').oninput=e=>{spd=+e.target.value;$('spv').textContent=spd+'×'};
 $('lang').onclick=()=>{lang=lang=='en'?'ar':'en';applyLang()};
 addEventListener('keydown',e=>{if(tab||['BUTTON','INPUT'].includes(e.target.tagName))return;if(e.key=='ArrowRight')go(step+(lang=='ar'?-1:1));else if(e.key=='ArrowLeft')go(step+(lang=='ar'?1:-1));else if(e.key==' '){e.preventDefault();setPlay(!playing)}});
-const XY=(a,b)=>sb('x',a)+' − '+sb('x',b);
 const FM=[['fT',`${v('T')} = 2π ${sq(fr(v('L'),v('g')))}`],
 ['fT2',`${v('T')}${sp(2)} = 4π${sp(2)} ${fr(v('L'),v('g'))}`],
 ['fL',`${v('L')} = ${v('l')} + ${v('r')}`],
@@ -230,14 +240,14 @@ $('lt').oninput=updLive;$('rin').oninput=updLive;$('rst').onclick=()=>{$('rin').
 function updLive(){const r=+$('rin').value||0,pts=[];for(let i=0;i<10;i++){const l=+$('l'+i).value,t=+$('t'+i).value,ok=l>0&&t>0,Tt=t/10;
 $('L'+i).textContent=ok?f(l+r,1):'';$('T'+i).textContent=ok?f(Tt,3):'';$('Q'+i).textContent=ok?f(Tt*Tt,3):'';if(ok)pts.push({L:l+r,T2:Tt*Tt})}
 const ft=fit(pts),xs=pts.map(q=>q.L),X1=Math.min(...xs),X2=Math.max(...xs),Y1=ft?ft.m*X1+ft.b:0,Y2=ft?ft.m*X2+ft.b:0;$('lg').innerHTML=plot(pts,pts.length,ft?1:0,ft)+(ft?`<circle class="ac" cx="${sx(X1)}" cy="${sy(Y1)}" r="9"/><circle class="ac" cx="${sx(X2)}" cy="${sy(Y2)}" r="9"/>`:'');
-const R=(a,b)=>`<p><span>${a}</span><b class="mt">${b}</b></p>`;
+const R=(a,b)=>`<p><span>${a}</span><b class="mt" dir="ltr">${b}</b></p>`;
 $('res').innerHTML=ft?R(tr('slope'),`${fr(sb('y',2)+' − '+sb('y',1),sb('x',2)+' − '+sb('x',1))} = ${fr(`${f(Y2,2)} − ${f(Y1,2)}`,`${f(X2,1)} − ${f(X1,1)}`)} = ${f((Y2-Y1)/(X2-X1),4)} s²/cm`)+R(tr('gl'),`${fr('4π'+sp(2),'slope')} = ${f(ft.G,1)} cm/s²`)+R(tr('err'),`${fr(`| 980 − ${f(ft.G,1)} |`,'980')} × 100 = ${f(ft.ERR,2)} %`):'—'}
 function applyLang(){const h=document.documentElement;h.lang=lang;h.dir=lang=='ar'?'rtl':'ltr';document.title=tr('h1');document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=tr(e.dataset.i));
-$('lang').textContent=lang=='en'?'العربية':'English';setPlay(playing);$('snd').textContent=tr(snd?'snd1':'snd0');txt.textContent=tr('P')[step];
-$('fm').innerHTML=FM.map(([k,x])=>`<div><span>${tr(k)}</span><code class="mt">${x}</code></div>`).join('');updLive()}
+$('lang').textContent=lang=='en'?'العربية':'English';setPlay(playing);updSnd();txt.textContent=tr('P')[step];
+$('fm').innerHTML=FM.map(([k,x])=>`<div><span>${tr(k)}</span><code class="mt" dir="ltr">${x}</code></div>`).join('');updLive()}
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(tab==0){if(playing){T+=dt*spd;if(T>D7)go(step+1)}
 const p=E(T/D7);sc.innerHTML=S[step](T,p);pr.style.width=p*100+'%';const c=EV[step](T,p);if(playing&&c>evPrev)cue(step,c);evPrev=c}requestAnimationFrame(loop)}
-buildLive();applyLang();go(0);requestAnimationFrame(loop);
+initAudio();buildLive();applyLang();go(0);requestAnimationFrame(loop);
 </script>
 </body>
 </html>
