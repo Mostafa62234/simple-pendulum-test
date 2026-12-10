@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simple pendulum: the 10 steps</title>
+<meta name="claude:search" content="A bilingual (English and Arabic) interactive study page for the simple pendulum experiment. One tab animates the 10 procedure steps with sound cues; the other explains the theory, lists the formulas and has a live lab-sheet calculator with graph, slope, g and percentage error. Looks like a lab notebook on graph paper.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&amp;family=Cairo:wght@400;600;800&amp;display=swap">
+<style>
+:root{--bg:#eef1e8;--card:#f8faf3;--ink:#1c2a48;--mut:#5d6882;--red:#d2453a;--brass:#c9962b;--acc:#2f7d6d;--f:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b2b;--card:#1b2438;--ink:#e6ebf5;--mut:#9aa6c0;--red:#ff7a6b;--brass:#e3b04b;--acc:#59c1ab}}
+:root[data-theme="dark"]{--bg:#141b2b;--card:#1b2438;--ink:#e6ebf5;--mut:#9aa6c0;--red:#ff7a6b;--brass:#e3b04b;--acc:#59c1ab}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.45}
+main{max-width:920px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(24px,4vw,34px);font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+.sub{margin:0 0 16px;color:var(--mut)}
+.stage{background:var(--card);border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.l{stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
+.k{stroke-width:6}
+.th{stroke:var(--red);stroke-width:2.5}
+.bl{fill:var(--brass);stroke:var(--ink);stroke-width:2}
+.bf{fill:var(--mut);opacity:.35;stroke:var(--ink);stroke-width:1}
+.ac{stroke:var(--acc);stroke-width:3;fill:none;stroke-linecap:round}
+.rd{fill:var(--red)}
+.ba{fill:var(--acc);stroke:var(--ink);stroke-width:2}
+.dash{stroke:var(--mut);stroke-dasharray:6 5;fill:none;stroke-width:2}
+.g{stroke:var(--mut);opacity:.3;fill:none}
+text{font-family:var(--f)}
+.t{fill:var(--ink);font-size:18px;font-weight:600}
+.sm{font-size:15px}
+.big{font-size:34px;font-weight:800}
+.s{fill:var(--mut);font-size:15px}
+.bar{height:5px;background:var(--bg)}
+.bar i{display:block;height:100%;width:0;background:var(--red)}
+.cap{display:flex;gap:16px;align-items:center;margin:18px 0 12px;min-height:84px}
+.num{flex:none;width:64px;height:64px;border-radius:50%;background:var(--brass);color:#1c2a48;border:2px solid var(--ink);display:grid;place-items:center;font-size:30px;font-weight:800}
+#txt{margin:0;font-size:clamp(18px,2.6vw,24px);font-weight:600;max-width:60ch;transition:filter .2s}
+#txt.hid{filter:blur(9px);user-select:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer}
+button:hover{background:var(--brass)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{margin-inline-start:auto;display:flex;gap:8px;align-items:center;cursor:pointer}
+.chips{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.chips button{padding:8px 0}
+.chips button[aria-current="true"]{background:var(--ink);color:var(--card)}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+@media (max-width:520px){.num{width:48px;height:48px;font-size:22px}label{margin-left:0}}
+
+[hidden]{display:none!important}
+html[lang=ar]{--f:"Cairo","Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
+svg{direction:ltr}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--card)}
+h2{font-size:20px;margin:26px 0 8px}
+.fm div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:8px 0;border-bottom:1px solid var(--mut)}
+.fm code{direction:ltr;unicode-bidi:isolate;font:600 17px var(--f);background:var(--card);border:1px solid var(--ink);border-radius:6px;padding:4px 10px}
+.sc{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;min-width:780px;direction:ltr;background:var(--card)}
+th,td{border:1px solid var(--ink);padding:4px 6px;text-align:center;font-size:14px}
+th{text-align:left;white-space:nowrap}
+input.n{width:62px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--mut);border-radius:4px;padding:3px}
+.res p{display:flex;gap:6px 14px;flex-wrap:wrap;margin:6px 0}.res span{min-width:11em;color:var(--mut)}.res b{font-size:18px;direction:ltr;unicode-bidi:isolate}
+#p2 p{max-width:68ch}
+
+.mt{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;font-size:1.2em;font-weight:400;color:var(--ink)}
+.mt i{font-style:italic}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 5px;text-align:center}
+.fr>span:first-child{padding:0 5px 2px;border-bottom:1.6px solid currentColor}
+.fr>span:last-child{padding:3px 5px 0}
+.sq{display:inline-flex;align-items:stretch;vertical-align:middle}.sq .rd0{font-size:1.6em;line-height:1;align-self:center;margin-right:-2px}.sq .ov{border-top:1.6px solid currentColor;padding:3px 4px 0}
+.ss{display:inline-flex;flex-direction:column;font-size:.62em;line-height:1.05;vertical-align:middle;margin-left:1px}
+sup,sub{font-size:.65em;line-height:0}
+.fm code.mt{font-size:22px;font-weight:400;padding:6px 14px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif}
+#lt td{height:50px;min-width:66px}#lt th{width:96px;white-space:normal}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div><h1 data-i="h1"></h1><p class="sub" data-i="sub"></p></div><button id="lang">العربية</button></div>
+<div class="tabs" role="tablist"><button id="tb0" role="tab" aria-selected="true" data-i="tab1"></button><button id="tb1" role="tab" aria-selected="false" data-i="tab2"></button></div>
+<section id="p1">
+<div class="stage"><svg viewBox="0 0 800 450" role="img"><defs><pattern id="gp" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" style="fill:none;stroke:var(--mut);stroke-opacity:.18"/></pattern></defs><rect width="800" height="450" fill="url(#gp)"/><g id="sc"></g></svg><div class="bar"><i id="pr"></i></div></div>
+<div class="cap"><div class="num" id="n">1</div><p id="txt"></p></div>
+<div class="ctl"><button id="prev" data-i="back"></button><button id="pp"></button><button id="next" data-i="next"></button><button id="snd"></button><label style="margin:0"><span data-i="spd"></span> <input type="range" id="spd" min="0.25" max="2" step="0.25" value="1"> <output id="spv">1×</output></label><label><input type="checkbox" id="hide"> <span data-i="hide"></span></label></div>
+<div class="chips" id="chips"></div>
+<p class="note" data-i="note"></p>
+</section>
+<section id="p2" hidden>
+<h2 data-i="hE"></h2><p data-i="pE1"></p><p data-i="pE2"></p>
+<h2 data-i="hF"></h2><div class="fm" id="fm"></div>
+<h2 data-i="hT"></h2><p data-i="pT"></p>
+<h2 data-i="hL"></h2><p data-i="pL"></p>
+<div class="ctl"><label style="margin:0"><span data-i="rlab"></span> <input class="n" id="rin" type="number" step="any" value="1.5"></label><button id="rst" data-i="rst"></button></div>
+<div class="sc"><table id="lt"></table></div>
+<div class="stage"><svg id="lp" viewBox="0 0 800 450"><rect width="800" height="450" fill="url(#gp)"/><g id="lg"></g></svg></div>
+<div class="res" id="res"></div>
+</section>
+</main>
+<script>
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`,sq=x=>`<span class="sq"><span class="rd0">√</span><span class="ov">${x}</span></span>`,
+v=x=>`<i>${x}</i>`,sb=(x,y)=>`<i>${x}</i><sub>${y}</sub>`,sp=x=>`<sup>${x}</sup>`,ss=(a,b)=>`<span class="ss"><span>${a}</span><span>${b}</span></span>`,
+M={T:`<span class="mt">${v('T')} = 2π ${sq(fr(v('L'),v('g')))}</span>`,T2:`<span class="mt">${v('T')}${sp(2)} = 4π${sp(2)} ${fr(v('L'),v('g'))}</span>`};
+const fo=(x,cy,h,j='flex-start',w=560)=>`<foreignObject x="${x}" y="${cy-40}" width="${w}" height="80"><div class="mt" style="display:flex;align-items:center;justify-content:${j};height:80px;gap:6px;white-space:nowrap;font-size:22px">${h}</div></foreignObject>`;
+const I={en:{
+h1:'Simple pendulum: the 10 steps',sub:'Watch each step play, then tick “Hide text” and try to recall it.',
+tab1:'Procedure',tab2:'Theory, formulas & live example',back:'Back',next:'Next',pause:'Pause',play:'Play',hide:'Hide text',spd:'Speed',snd1:'Sound: on',snd0:'Sound: off',
+note:'Numbers in steps 7 to 10 are example data made up for the animation. Your own measurements will differ.',
+hE:'The idea in simple words',
+pE1:'A pendulum swings back and forth at a steady rhythm. The time of one full swing, the period T, does not depend on the mass of the ball. It depends only on the length L and on gravity g, as long as the angle stays small (that is why we pull it away only about 5°). A longer pendulum swings more slowly.',
+pE2:`Squaring ${M.T} gives ${M.T2}. Plot T² (vertical axis) against L (horizontal axis) and you get a straight line through the origin whose slope is 4π²/g, so g = 4π² / slope. We time 10 cycles and divide by 10 because a single swing is too quick to time accurately by hand. L is measured to the centre of the ball, so L = l + r.`,
+hF:'Formulas to remember',fT:'Period of a simple pendulum',fT2:'Square both sides: a straight line through the origin',fL:'Total length (pivot to centre of the ball)',fT1:'Period of one cycle',fSl:'Slope from two points on the straight line (x = L, y = T²)',fS:'Slope in terms of g',fG:'Acceleration due to gravity',fE:'Percentage error (g_theo = 980 cm/s²)',
+hT:'Tools',pT:'Metal ball, light thread, support, stopwatch, vernier caliper, ruler.',
+hL:'Live example: fill in your own lab sheet',pL:'Edit any box in the l and t₁₀ rows and everything else updates: the table, the T² versus L graph, the slope, g and the percentage error. The numbers shown first are example data.',
+rlab:'Ball radius r (cm)',rst:'Reset example',slope:'slope',gl:'g (gravity)',err:'% error',
+a1:'The caliper closes on the ball',a1b:'r = ½ × diameter',a2:'l = pivot to the top of the ball',a3:'keep the angle small',
+cy:n=>`cycle ${n} / 10`,cy10:'10 cycles = t₁₀',run:'stopwatch running',stop:'stop the stopwatch',nl:'new length',a5:'change the thread, then measure again',meas:k=>`measurement ${k} of 10`,a6:'new length → time 10 cycles → repeat',
+P:["Measure the radius of the metal ball (r).","Measure the length of the thread (l).","Pull the pendulum away with a small angle, say θ = 5°.","Measure the time required for making 10 cycles (t₁₀).","Change the length of the thread and repeat the second, third, fourth…","…processes for 10 times.","Make a table for your measurements. Calculate the total length L (L = l + r) and the period T for one cycle (T = t₁₀ / 10).","Plot the square of the period (T²) versus the length (L).","Determine the slope to calculate the acceleration.","Calculate the percentage error for the calculated value of gravity."]},
+ar:{
+h1:'البندول البسيط: الخطوات العشر',sub:'شاهد كل خطوة، ثم فعّل «إخفاء النص» وحاول تذكّرها.',
+tab1:'خطوات العمل',tab2:'النظرية والقوانين ومثال حي',back:'السابق',next:'التالي',pause:'إيقاف مؤقت',play:'تشغيل',hide:'إخفاء النص',spd:'السرعة',snd1:'الصوت: يعمل',snd0:'الصوت: متوقف',
+note:'الأرقام في الخطوات 7 إلى 10 بيانات مثال للتوضيح فقط، وستختلف قياساتك أنت.',
+hE:'الفكرة ببساطة',
+pE1:'يتحرك البندول البسيط ذهابًا وإيابًا بإيقاع منتظم. والزمن الدوري T، وهو زمن ذبذبة كاملة، لا يعتمد على كتلة الكرة، وإنما على طول البندول L وعجلة الجاذبية g فقط، بشرط أن تظل زاوية الإزاحة صغيرة (ولهذا نسحب البندول بزاوية 5° تقريبًا فقط). وكلما زاد الطول زاد الزمن الدوري، أي صارت الحركة أبطأ.',
+pE2:`بتربيع العلاقة ${M.T} نحصل على ${M.T2}. فإذا رسمنا T² على المحور الرأسي وL على المحور الأفقي حصلنا على خط مستقيم يمر بنقطة الأصل ميله 4π²/g، ومن ثَمّ g = 4π² ÷ الميل. ونقيس زمن 10 ذبذبات كاملة ثم نقسمه على 10 لأن قياس زمن ذبذبة واحدة بالساعة يدويًا غير دقيق (يتأثر بزمن رد فعل الشخص). ونقيس L من نقطة التعليق إلى مركز الكرة، لذلك L = l + r.`,
+hF:'القوانين التي يجب تذكّرها',fT:'الزمن الدوري للبندول البسيط',fT2:'بتربيع الطرفين: خط مستقيم يمر بنقطة الأصل',fL:'الطول الكلي (من نقطة التعليق إلى مركز الكرة)',fT1:'الزمن الدوري لذبذبة واحدة',fSl:'الميل من نقطتين على الخط المستقيم (x = L ، y = T²)',fS:'الميل بدلالة g',fG:'عجلة الجاذبية الأرضية',fE:'النسبة المئوية للخطأ (g_theo = 980 سم/ث²)',
+hT:'الأدوات',pT:'كرة معدنية، خيط خفيف، حامل، ساعة إيقاف، قدمة ذات ورنية (فرنية)، مسطرة.',
+hL:'مثال حي: املأ ورقة التجربة بقياساتك',pL:'عدّل أي خانة في صفّي l وt₁₀ وسيُعاد حساب كل شيء تلقائيًا: الجدول، ورسم T² مقابل L، والميل، وg، والنسبة المئوية للخطأ. القيم الأولى المعروضة بيانات مثال.',
+rlab:'نصف قطر الكرة r (سم)',rst:'إعادة القيم المثال',slope:'الميل',gl:'عجلة الجاذبية g',err:'النسبة المئوية للخطأ',
+a1:'تُضبط القدمة ذات الورنية على الكرة',a1b:'r = ½ × القطر',a2:'l = من نقطة التعليق إلى أعلى الكرة',a3:'أبقِ الزاوية صغيرة',
+cy:n=>`الذبذبة ${n} / 10`,cy10:'10 ذبذبات = t₁₀',run:'ساعة الإيقاف تعمل',stop:'أوقف الساعة',nl:'طول جديد',a5:'غيّر طول الخيط ثم أعد القياس',meas:k=>`القياس ${k} من 10`,a6:'طول جديد ← زمن 10 ذبذبات ← كرّر',
+P:["قِس نصف قطر الكرة المعدنية (r).","قِس طول الخيط (l).","اسحب البندول بعيدًا عن وضع الاتزان بزاوية صغيرة، مثلًا θ = 5°.","قِس الزمن اللازم لإتمام 10 ذبذبات كاملة (t₁₀).","غيّر طول الخيط وكرّر الخطوات الثانية والثالثة والرابعة…","…وذلك 10 مرات، بطول مختلف للخيط في كل مرة.","اعمل جدولًا لقياساتك، ثم احسب الطول الكلي L (L = l + r) والزمن الدوري T لذبذبة واحدة (T = t₁₀ / 10).","ارسم العلاقة البيانية بين مربع الزمن الدوري (T²) على المحور الرأسي والطول (L) على المحور الأفقي.","أوجد ميل الخط المستقيم ثم احسب منه عجلة الجاذبية الأرضية (g).","احسب النسبة المئوية للخطأ في القيمة المحسوبة لعجلة الجاذبية."]}};
+const $=i=>document.getElementById(i),E=x=>x<0?0:x>1?1:x,ease=x=>{x=E(x);return x*x*(3-2*x)},f=(n,d=2)=>n.toFixed(d),D7=7,PI=Math.PI;
+let lang='en',step=0,T=0,spd=1,tab=0,snd=true,evPrev=0,ac,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=performance.now();
+const tr=k=>I[lang][k];
+const tx=(x,y,s,c='t',a='middle')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const stand=(x,y)=>`<path class="l k" d="M${x-70} ${y-8}H${x+70}"/>`;
+const pend=(px,py,len,a,r=16,b='bl')=>{const bx=px+(len+r)*Math.sin(a),by=py+(len+r)*Math.cos(a);return `<line class="th" x1="${px}" y1="${py}" x2="${bx}" y2="${by}"/><circle class="${b}" cx="${bx}" cy="${by}" r="${r}"/>`};
+// example data (cm, s)
+const R0=1.5,Ls=[30,40,50,60,70,80,90,100,110,120],nz=[1.012,.985,1.01,.99,1.008,.995,1.006,.992,1.004,.998];
+const D=Ls.map((L,i)=>{const t10=+(10*Math.sqrt(4*PI*PI*L/980*nz[i])).toFixed(2),T=t10/10;return{L,l:L-R0,t10,T,T2:T*T}});
+const fit=a=>{const n=a.length;if(n<2)return null;let sx=0,sy=0,sxy=0,sxx=0;a.forEach(d=>{sx+=d.L;sy+=d.T2;sxy+=d.L*d.T2;sxx+=d.L*d.L});const dn=n*sxx-sx*sx;if(!dn)return null;const m=(n*sxy-sx*sy)/dn,b=(sy-m*sx)/n,G=4*PI*PI/m;return{m,b,G,ERR:Math.abs(980-G)/980*100}};
+const F=fit(D),{m,b,G,ERR}=F;
+const x0=110,y0=370,x1=720,y1=50,sx=v=>x0+Math.min(v,140)/140*(x1-x0),sy=v=>y0-Math.min(v,6)/6*(y0-y1);
+function plot(a,n,e,ft){let s='';for(let i=0;i<=7;i++)s+=`<path class="g" d="M${sx(i*20)} ${y0}V${y1}"/>`+tx(sx(i*20),y0+22,i*20,'s');for(let i=0;i<=6;i++)s+=`<path class="g" d="M${x0} ${sy(i)}H${x1}"/>`+tx(x0-10,sy(i)+5,i,'s','end');
+s+=`<path class="l" d="M${x0} ${y1}V${y0}H${x1}"/>`+tx(x1,y0+46,'L (cm)','t','end')+tx(x0+8,y1-8,'T² (s²)','t','start');
+a.slice(0,n).forEach(d=>s+=`<circle class="rd" cx="${sx(d.L)}" cy="${sy(d.T2)}" r="6"/>`);
+if(e>0&&ft){const q=135*e;s+=`<path class="ac" d="M${sx(0)} ${sy(ft.b)}L${sx(q)} ${sy(ft.m*q+ft.b)}"/>`}return s}
+const S=[
+(t,p)=>{const R=70,e=ease(p*1.6),g=(1-e)*90,cx=400,cy=235,a=cx-R-g,c=cx+R+g;
+return `<circle class="bl" cx="${cx}" cy="${cy}" r="${R}"/><path class="l k" d="M${a} 125V345M${c} 125V345M${a} 125H${c}"/>`+(e>.95?`<path class="ac" d="M${cx} ${cy}H${cx+R}"/>`+tx(cx+R/2,cy-10,'r')+tx(400,410,tr('a1b'),'s'):'')+tx(400,60,tr('a1'),'s')},
+(t,p)=>{const l=250,e=ease(p*1.5),x=455,y2=50+l*e;let k='';for(let i=0;i<=30;i++)k+=`<path class="l" style="stroke-width:1.5" d="M505 ${50+i*11}h${i%5?10:20}"/>`;
+return stand(400,50)+pend(400,50,l,0)+k+`<path class="l" d="M505 50V380"/><path class="ac" d="M${x} 50V${y2}M${x-8} 50h16M${x-8} ${y2}h16"/>`+(e>.95?tx(x-20,50+l/2,'l','t big','end'):'')+`<circle class="rd" cx="505" cy="${y2}" r="5"/>`+tx(400,425,tr('a2'),'s')},
+(t,p)=>{const a=ease(p*1.4)*5*PI/180,r=190;return stand(400,50)+`<path class="dash" d="M400 50V380"/>`+pend(400,50,260,a)+`<path class="ac" d="M400 ${50+r}A${r} ${r} 0 0 0 ${400+r*Math.sin(a)} ${50+r*Math.cos(a)}"/>`+tx(428,50+r+10,'θ = 5°','t','start')+tx(400,425,tr('a3'),'s')},
+(t)=>{const run=t<6,n=Math.min(10,Math.floor(t/.6)),a=run?5*PI/180*Math.cos(2*PI*t/.6):0,hx=610,hy=170,ha=Math.min(t,6)/6*2*PI;let k='';
+for(let i=0;i<12;i++){const q=i*PI/6;k+=`<path class="l" style="stroke-width:2" d="M${hx+46*Math.sin(q)} ${hy-46*Math.cos(q)}L${hx+54*Math.sin(q)} ${hy-54*Math.cos(q)}"/>`}
+return stand(300,50)+pend(300,50,260,a)+`<circle class="l" cx="${hx}" cy="${hy}" r="58"/>`+k+`<path class="ac" d="M${hx} ${hy}L${hx+44*Math.sin(ha)} ${hy-44*Math.cos(ha)}"/><path class="l k" d="M${hx-10} ${hy-72}h20"/>`+tx(hx,hy+100,run?tr('cy')(n):tr('cy10'),'t')+tx(hx,hy+128,run?tr('run'):tr('stop'),'s')},
+(t,p)=>{const L=[290,210,130],sg=Math.min(2,Math.floor(p*3)),sp=p*3-sg,len=sg?L[sg-1]+(L[sg]-L[sg-1])*ease(sp*2.5):L[0],a=5*PI/180*Math.sin(t*7);
+return stand(300,50)+pend(300,50,len,a)+tx(600,120,tr('nl'),'s')+['l₁','l₂','l₃'].map((s,i)=>tx(600,175+i*60,s,i==sg?'t big':'s')).join('')+tx(300,425,tr('a5'),'s')},
+(t,p)=>{const k=Math.min(10,Math.floor(p*10)+1);let s=`<path class="l k" d="M50 60H750"/>`;
+for(let i=0;i<10;i++){const len=40+i*17,a=6*PI/180*Math.sin(t*8/Math.sqrt(len/100));s+=pend(95+i*68,60,len,a,10,i<k?'bl':'bf')}
+return s+tx(400,350,tr('meas')(k),'t big')+tx(400,395,tr('a6'),'s')},
+(t,p)=>{const n=Math.min(10,Math.floor(p*14)),X=148,W=62,Y=44,H=62,lab=[['l (cm)'],['L =','l + r (cm)'],['t₁₀ (sec)'],['T (sec)'],['T² (sec²)']],g=`<path class="l" style="stroke-width:1.5" d=`;let s='';
+for(let r=0;r<=5;r++)s+=`${g}"M30 ${Y+r*H}H${X+10*W}"/>`;
+for(let c=0;c<=10;c++)s+=`${g}"M${X+c*W} ${Y}V${Y+5*H}"/>`;
+s+=`${g}"M30 ${Y}V${Y+5*H}"/>`;
+lab.forEach((q,i)=>q.forEach((w,j)=>s+=tx(38,Y+i*H+H/2+5+(j-(q.length-1)/2)*20,w,'t sm','start')));
+D.slice(0,n).forEach((d,c)=>[f(d.l,1),f(d.L,1),f(d.t10,2),f(d.T,3),f(d.T2,3)].forEach((q,r)=>s+=tx(X+c*W+W/2,Y+r*H+H/2+5,q,'t sm')));
+return s+tx(400,Y+5*H+36,'r = 1.5 cm','s')},
+(t,p)=>plot(D,Math.min(10,Math.floor(p*14)),ease((p-.72)*4),F),
+(t,p)=>{const L1=40,L2=100,a=m*L1+b,c=m*L2+b,e1=ease(p*3),e2=ease(p*3-1);let s=plot(D,10,1,F)+`<path class="dash" d="M${sx(L1)} ${sy(a)}H${sx(L1+(L2-L1)*e1)}"/>`;
+if(e2>0)s+=`<path class="dash" d="M${sx(L2)} ${sy(a)}V${sy(a+(c-a)*e2)}"/>`;
+s+=`<circle class="ac" cx="${sx(L1)}" cy="${sy(a)}" r="9"/>`;if(e2>.9)s+=`<circle class="ac" cx="${sx(L2)}" cy="${sy(c)}" r="9"/>`;
+if(e1>.9)s+=tx(sx(70),sy(a)+24,'x₂ − x₁');if(e2>.9)s+=tx(sx(L2)+10,sy((a+c)/2)+5,'y₂ − y₁','t','start');
+if(p>.65)s+=fo(130,100,`slope = ${fr(sb('y',2)+' − '+sb('y',1),sb('x',2)+' − '+sb('x',1))} = ${fr(`${f(c,2)} − ${f(a,2)}`,`${L2} − ${L1}`)} = ${f(m,4)} s²/cm`);
+if(p>.8)s+=fo(130,175,`g = ${fr('4π'+sp(2),'slope')} = ${f(G,0)} cm/s²`);return s},
+(t,p)=>{const e=ease(p*1.5),h1=Math.min(G,1200)/1200*260,h2=980/1200*260;let s=fo(100,50,`% error = ${fr('| '+sb('g','theo')+' − '+sb('g','exp')+' |',sb('g','theo'))} × 100`,'center',600)+`<path class="l" d="M80 370H340"/><rect class="bl" x="110" y="${370-h1*e}" width="90" height="${h1*e}"/><rect class="ba" x="230" y="${370-h2*e}" width="90" height="${h2*e}"/>`+tx(155,395,'g_exp','s')+tx(275,395,'g_theo','s');
+if(e>.9)s+=tx(155,370-h1-8,f(G,0),'t sm')+tx(275,370-h2-8,'980','t sm');
+if(p>.35)s+=tx(400,170,`|980 − ${f(G,1)}| = ${f(Math.abs(G-980),1)}`,'t','start');
+if(p>.55)s+=fo(400,215,`${fr(f(Math.abs(G-980),1),'980')} × 100`);
+if(p>.7)s+=tx(400,285,`${f(ERR*ease((p-.7)*3),2)} %`,'t big','start');return s}];
+
+// ---- sound (all synthesized in the browser) ----
+const AC=window.AudioContext||window.webkitAudioContext,SC=[262,294,330,392,440,523,587,659,784,880];
+function tone(fr,d=.15,ty='sine',v=.15,at=0,f2){if(!ac||!snd)return;const t0=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(fr,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+d)}
+function jingle(s){tone(SC[s],.4,'sine',.18);tone(SC[s]*2,.3,'sine',.06,.05)}
+function cue(s,c){switch(s){
+case 0:tone(1200,.05,'square',.07);break;
+case 1:[0,.07,.14].forEach(a=>tone(900,.05,'square',.06,a));break;
+case 2:tone(250,.5,'sine',.15,0,500);break;
+case 3:c>10?tone(1568,.9,'sine',.2):tone(c==10?1000:700,.07,'square',.08);break;
+case 4:tone(300,.35,'sawtooth',.05,0,800);break;
+case 5:tone(480+c*40,.1,'triangle',.18);break;
+case 6:tone(1100,.04,'square',.06);tone(1500,.04,'square',.05,.05);break;
+case 7:c>10?tone(400,.5,'sine',.15,0,1300):tone(500+c*60,.1,'sine',.15);break;
+case 8:tone(400+c*120,.2,'triangle',.16);break;
+case 9:c>3?[523,659,784].forEach(x=>tone(x,.9,'sine',.1)):tone(450+c*90,.12,'triangle',.16)}}
+const EV=[(t,p)=>+(ease(p*1.6)>.95),(t,p)=>+(ease(p*1.5)>.95),(t,p)=>+(ease(p*1.4)>.95),t=>Math.min(10,Math.floor(t/.6))+(t>=6.15),(t,p)=>Math.min(2,Math.floor(p*3)),(t,p)=>Math.min(10,Math.floor(p*10)+1),(t,p)=>Math.min(10,Math.floor(p*14)),(t,p)=>Math.min(10,Math.floor(p*14))+(ease((p-.72)*4)>.99),(t,p)=>+(ease(p*3)>.9)+(ease(p*3-1)>.9)+(p>.65)+(p>.8),(t,p)=>(p>.35)+(p>.55)+(p>.7)+(p>.95)];
+['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>{if(!ac&&AC)ac=new AC();if(ac&&ac.state=='suspended')ac.resume()},{passive:true}));
+// ---- UI ----
+const sc=$('sc'),pr=$('pr'),txt=$('txt'),chips=$('chips'),pp=$('pp');
+for(let i=0;i<10;i++){const c=document.createElement('button');c.textContent=i+1;c.setAttribute('aria-label','Step '+(i+1));c.onclick=()=>go(i);chips.appendChild(c)}
+function go(i){step=(i+10)%10;T=0;evPrev=0;$('n').textContent=step+1;txt.textContent=tr('P')[step];[...chips.children].forEach((c,j)=>c.setAttribute('aria-current',j==step));jingle(step)}
+function setPlay(v){playing=v;pp.textContent=tr(v?'pause':'play')}
+function showTab(i){tab=i;$('p1').hidden=i!=0;$('p2').hidden=i!=1;[0,1].forEach(j=>$('tb'+j).setAttribute('aria-selected',j==i))}
+$('tb0').onclick=()=>showTab(0);$('tb1').onclick=()=>showTab(1);
+$('prev').onclick=()=>go(step-1);$('next').onclick=()=>go(step+1);pp.onclick=()=>setPlay(!playing);
+$('snd').onclick=()=>{snd=!snd;$('snd').textContent=tr(snd?'snd1':'snd0');if(snd)jingle(step)};
+$('hide').onchange=e=>txt.classList.toggle('hid',e.target.checked);
+$('spd').oninput=e=>{spd=+e.target.value;$('spv').textContent=spd+'×'};
+$('lang').onclick=()=>{lang=lang=='en'?'ar':'en';applyLang()};
+addEventListener('keydown',e=>{if(tab||['BUTTON','INPUT'].includes(e.target.tagName))return;if(e.key=='ArrowRight')go(step+(lang=='ar'?-1:1));else if(e.key=='ArrowLeft')go(step+(lang=='ar'?1:-1));else if(e.key==' '){e.preventDefault();setPlay(!playing)}});
+const XY=(a,b)=>sb('x',a)+' − '+sb('x',b);
+const FM=[['fT',`${v('T')} = 2π ${sq(fr(v('L'),v('g')))}`],
+['fT2',`${v('T')}${sp(2)} = 4π${sp(2)} ${fr(v('L'),v('g'))}`],
+['fL',`${v('L')} = ${v('l')} + ${v('r')}`],
+['fT1',`${v('T')} = ${fr(sb('t',10),10)}`],
+['fSl',`slope = ${fr(sb('y',2)+' − '+sb('y',1),sb('x',2)+' − '+sb('x',1))} = ${fr(v('T')+ss(2,2)+' − '+v('T')+ss(2,1),sb('L',2)+' − '+sb('L',1))}`],
+['fS',`slope = ${fr('4π'+sp(2),v('g'))}`],
+['fG',`${v('g')} = ${fr('4π'+sp(2),'slope')}`],
+['fE',`% error = ${fr('| '+sb('g','theo')+' − '+sb('g','exp')+' |',sb('g','theo'))} × 100`]];
+const tv=i=>D[i].t10;
+function buildLive(){const row=(h,c)=>`<tr><th>${h}</th>`+D.map((_,i)=>`<td>${c(i)}</td>`).join('')+'</tr>';
+$('lt').innerHTML=row('l (cm)',i=>`<input class="n" id="l${i}" type="number" step="any" value="${D[i].l}">`)+row('L =<br>l + r (cm)',i=>`<span id="L${i}"></span>`)+row('t<sub>10</sub> (sec)',i=>`<input class="n" id="t${i}" type="number" step="any" value="${tv(i)}">`)+row('T (sec)',i=>`<span id="T${i}"></span>`)+row('T<sup>2</sup> (sec<sup>2</sup>)',i=>`<span id="Q${i}"></span>`);
+$('lt').oninput=updLive;$('rin').oninput=updLive;$('rst').onclick=()=>{$('rin').value=R0;D.forEach((d,i)=>{$('l'+i).value=d.l;$('t'+i).value=d.t10});updLive()}}
+function updLive(){const r=+$('rin').value||0,pts=[];for(let i=0;i<10;i++){const l=+$('l'+i).value,t=+$('t'+i).value,ok=l>0&&t>0,Tt=t/10;
+$('L'+i).textContent=ok?f(l+r,1):'';$('T'+i).textContent=ok?f(Tt,3):'';$('Q'+i).textContent=ok?f(Tt*Tt,3):'';if(ok)pts.push({L:l+r,T2:Tt*Tt})}
+const ft=fit(pts),xs=pts.map(q=>q.L),X1=Math.min(...xs),X2=Math.max(...xs),Y1=ft?ft.m*X1+ft.b:0,Y2=ft?ft.m*X2+ft.b:0;$('lg').innerHTML=plot(pts,pts.length,ft?1:0,ft)+(ft?`<circle class="ac" cx="${sx(X1)}" cy="${sy(Y1)}" r="9"/><circle class="ac" cx="${sx(X2)}" cy="${sy(Y2)}" r="9"/>`:'');
+const R=(a,b)=>`<p><span>${a}</span><b class="mt">${b}</b></p>`;
+$('res').innerHTML=ft?R(tr('slope'),`${fr(sb('y',2)+' − '+sb('y',1),sb('x',2)+' − '+sb('x',1))} = ${fr(`${f(Y2,2)} − ${f(Y1,2)}`,`${f(X2,1)} − ${f(X1,1)}`)} = ${f((Y2-Y1)/(X2-X1),4)} s²/cm`)+R(tr('gl'),`${fr('4π'+sp(2),'slope')} = ${f(ft.G,1)} cm/s²`)+R(tr('err'),`${fr(`| 980 − ${f(ft.G,1)} |`,'980')} × 100 = ${f(ft.ERR,2)} %`):'—'}
+function applyLang(){const h=document.documentElement;h.lang=lang;h.dir=lang=='ar'?'rtl':'ltr';document.title=tr('h1');document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=tr(e.dataset.i));
+$('lang').textContent=lang=='en'?'العربية':'English';setPlay(playing);$('snd').textContent=tr(snd?'snd1':'snd0');txt.textContent=tr('P')[step];
+$('fm').innerHTML=FM.map(([k,x])=>`<div><span>${tr(k)}</span><code class="mt">${x}</code></div>`).join('');updLive()}
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(tab==0){if(playing){T+=dt*spd;if(T>D7)go(step+1)}
+const p=E(T/D7);sc.innerHTML=S[step](T,p);pr.style.width=p*100+'%';const c=EV[step](T,p);if(playing&&c>evPrev)cue(step,c);evPrev=c}requestAnimationFrame(loop)}
+buildLive();applyLang();go(0);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
